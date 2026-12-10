@@ -14,7 +14,7 @@ A risk-first, inventory-aware spot market-making research engine in C++20.
 
 ## Current scope
 
-The current version includes a C++20 project, baseline risk manager, L1 microprice estimator, fee/adverse-selection spread floor, inventory-skewed quote calculator, validated local order book with snapshot/delta sequence checks, configuration example, and paper-only executable. Exchange connectivity, live order management, and live trading are intentionally not implemented.
+The current version includes a C++20 project, baseline risk manager, inventory-aware quote calculator, validated local order book, and a Delta ob_updates JSON decoder with exact-symbol filtering and contiguous sequence normalization. A live TLS WebSocket transport, exchange checksum verification, live product discovery, order management, and live trading are not implemented.
 
 ## Build on Windows
 
