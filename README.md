@@ -14,7 +14,7 @@ A risk-first, inventory-aware spot market-making research engine in C++20.
 
 ## Current scope
 
-This first version establishes the C++20 project structure, risk controls, configuration example, and a paper-only executable. Exchange connectivity, live order management, and live trading are intentionally not implemented.
+The current version includes a C++20 project, baseline risk manager, L1 microprice estimator, fee/adverse-selection spread floor, inventory-skewed quote calculator, configuration example, and paper-only executable. Exchange connectivity, live order management, and live trading are intentionally not implemented.
 
 ## Build on Windows
 
