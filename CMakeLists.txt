@@ -13,6 +13,7 @@ add_library(retailmm_core
     src/risk_manager.cpp
     src/quote_engine.cpp
     src/order_book.cpp
+    src/delta_book_decoder.cpp
 )
 target_include_directories(retailmm_core PUBLIC include)
 target_link_libraries(retailmm_core PUBLIC nlohmann_json::nlohmann_json)
@@ -37,3 +38,7 @@ add_test(NAME retailmm_quote_tests COMMAND retailmm_quote_tests)
 add_executable(retailmm_order_book_tests tests/order_book_tests.cpp)
 target_link_libraries(retailmm_order_book_tests PRIVATE retailmm_core)
 add_test(NAME retailmm_order_book_tests COMMAND retailmm_order_book_tests)
+
+add_executable(retailmm_delta_decoder_tests tests/delta_book_decoder_tests.cpp)
+target_link_libraries(retailmm_delta_decoder_tests PRIVATE retailmm_core)
+add_test(NAME retailmm_delta_decoder_tests COMMAND retailmm_delta_decoder_tests)
