@@ -11,7 +11,7 @@ std::string delta_checksum_payload(const std::vector<DeltaRawLevel>& asks,
     const auto append_side = [&payload, depth](const auto& levels) {
         const auto count = std::min(depth, levels.size());
         for (std::size_t i = 0; i < count; ++i) {
-            if (!payload.empty()) payload.push_back(',');
+            if (i != 0) payload.push_back(',');
             payload += levels[i].first;
             payload.push_back(':');
             payload += levels[i].second;
