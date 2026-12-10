@@ -2,8 +2,9 @@
 
 ## Components
 
-1. **Market data adapter (future):** public WebSocket client that normalizes exchange messages into snapshot and delta structures.
-2. **Book validator (implemented core):** bounded local L2 book, snapshot replacement, atomic incremental updates, sequence predecessor checks, crossed-book rejection, staleness checks, and invalidation after uncertain state.
+1. **Market data protocol decoder (implemented):** Delta ob_updates JSON subscription builder and snapshot/update/error parser; maps the exchange sequence to the internal contiguous sequence interface.
+2. **WebSocket transport (future):** TLS socket, reconnect, heartbeat, subscription lifecycle, and feed supervision.
+3. **Book validator (implemented core):** bounded local L2 book, snapshot replacement, atomic incremental updates, strict contiguous sequence checks, crossed-book rejection, staleness checks, and invalidation after uncertain state.
 3. **Fair-value estimator (future):** mid-price and microprice; optionally incorporate top-of-book imbalance.
 4. **Spread engine (future):** quote only when spread can cover maker fees, expected adverse selection, volatility buffer, and operational margin.
 5. **Inventory controller (future):** skew quote center against inventory so the strategy naturally reduces unwanted exposure.
@@ -35,5 +36,7 @@ The example configuration is deliberately conservative and illustrative, not a r
 7. Manual review of all safety gates before considering any live integration.
 
 ## Important limitation
+
+The Delta decoder does not yet validate the exchange CRC32 checksum. Sequence continuity is necessary but not sufficient to establish book integrity. A transport and checksum layer are required before trusting live data.
 
 The initial risk manager is a guardrail scaffold, not a complete production risk system. It does not yet reserve balances across open orders, model fees/taxes, validate exchange quantity increments, or reconcile fills. Those must be implemented and tested before even paper execution is treated as realistic.
