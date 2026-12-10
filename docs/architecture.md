@@ -2,8 +2,8 @@
 
 ## Components
 
-1. **Market data adapter (future):** authenticated/public WebSocket client, snapshot + incremental order-book updates, sequence-gap detection, reconnect and resnapshot.
-2. **Book validator (future):** reject crossed, stale, incomplete, or out-of-sequence books.
+1. **Market data adapter (future):** public WebSocket client that normalizes exchange messages into snapshot and delta structures.
+2. **Book validator (implemented core):** bounded local L2 book, snapshot replacement, atomic incremental updates, sequence predecessor checks, crossed-book rejection, staleness checks, and invalidation after uncertain state.
 3. **Fair-value estimator (future):** mid-price and microprice; optionally incorporate top-of-book imbalance.
 4. **Spread engine (future):** quote only when spread can cover maker fees, expected adverse selection, volatility buffer, and operational margin.
 5. **Inventory controller (future):** skew quote center against inventory so the strategy naturally reduces unwanted exposure.
