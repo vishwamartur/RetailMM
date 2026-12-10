@@ -14,7 +14,7 @@ A risk-first, inventory-aware spot market-making research engine in C++20.
 
 ## Current scope
 
-The current version includes a C++20 project, baseline risk manager, inventory-aware quote calculator, validated local order book, and a Delta ob_updates JSON decoder with exact-symbol filtering and contiguous sequence normalization. A live TLS WebSocket transport, exchange checksum verification, live product discovery, order management, and live trading are not implemented.
+The current version includes a C++20 project, baseline risk manager, inventory-aware quote calculator, validated local order book, and a Delta ob_updates decoder. The decoder preserves exact raw price/size strings and parses the exchange checksum; DeltaRawOrderBook maintains a sorted raw-string mirror, applies contiguous snapshots/deltas, and verifies CRC32 after every update. The live TLS WebSocket transport, feed/session wiring, live product discovery, order management, and live trading are not implemented.
 
 ## Build on Windows
 
