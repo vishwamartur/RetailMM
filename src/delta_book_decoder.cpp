@@ -71,18 +71,24 @@ bool DeltaBookDecoder::decode(const std::string& json_text,
             return true;
         }
 
-        const auto symbol = message.value("sy", std::string{});
+        const auto action = message.value("action", std::string{});
+        const auto symbol = message.value("sy", message.value("symbol", std::string{}));
+
+        // Delta error payloads use "symbol"; book messages use "sy".
+        if (action == "error") {
+            if (!symbol.empty() && symbol != expected_symbol_) {
+                throw std::runtime_error("error message symbol does not match configured symbol");
+            }
+            output.kind = DeltaMessageKind::Error;
+            output.symbol = symbol;
+            output.error = message.value("msg", std::string{"exchange book error"});
+            return true;
+        }
+
         if (symbol != expected_symbol_) {
             throw std::runtime_error("message symbol does not match configured symbol");
         }
         output.symbol = symbol;
-
-        const auto action = message.value("action", std::string{});
-        if (action == "error") {
-            output.kind = DeltaMessageKind::Error;
-            output.error = message.value("msg", std::string{"exchange book error"});
-            return true;
-        }
 
         if (action != "snapshot" && action != "update") {
             throw std::runtime_error("unknown ob_updates action");
