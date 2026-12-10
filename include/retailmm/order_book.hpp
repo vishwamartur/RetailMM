@@ -54,7 +54,8 @@ private:
     using BidLevels = std::map<double, double, std::greater<double>>;
     using AskLevels = std::map<double, double, std::less<double>>;
 
-    [[nodiscard]] bool apply_levels(BidLevels& side,
+    template <typename Levels>
+    [[nodiscard]] bool apply_levels(Levels& side,
                                     const std::vector<BookLevel>& changes);
     [[nodiscard]] bool structurally_valid(const BidLevels& bids,
                                            const AskLevels& asks) const noexcept;
