@@ -7,6 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(retailmm_core
     src/risk_manager.cpp
+    src/quote_engine.cpp
 )
 target_include_directories(retailmm_core PUBLIC include)
 if(MSVC)
@@ -22,3 +23,7 @@ enable_testing()
 add_executable(retailmm_tests tests/risk_manager_tests.cpp)
 target_link_libraries(retailmm_tests PRIVATE retailmm_core)
 add_test(NAME retailmm_tests COMMAND retailmm_tests)
+
+add_executable(retailmm_quote_tests tests/quote_engine_tests.cpp)
+target_link_libraries(retailmm_quote_tests PRIVATE retailmm_core)
+add_test(NAME retailmm_quote_tests COMMAND retailmm_quote_tests)
