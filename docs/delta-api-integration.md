@@ -27,12 +27,14 @@ Primary source: [Official Delta Exchange API documentation](https://docs.delta.e
 
 - `delta_crc32` implements standard IEEE CRC32 and is covered by the `123456789` reference vector.
 - `delta_checksum_payload` preserves raw decimal strings and formats the top ten asks, `|`, and top ten bids without converting through floating point.
-- The utility expects the caller to supply the complete sides in exchange price order. It is not yet wired into a persistent raw-string book mirror or compared with each message's `cs` field; therefore checksum verification is not yet active in the feed path.
+- `DeltaBookDecoder` now retains raw price/size strings and parses the unsigned `cs` field.
+- `DeltaRawOrderBook` maintains a complete sorted raw-string mirror, applies snapshots and contiguous deltas, verifies every supplied checksum, and invalidates itself on gaps or mismatches.
+- The raw mirror is tested with snapshot, incremental update, raw-format preservation, and checksum-mismatch cases. The existing strategy-facing double book remains separate; the application must require both books to accept a message before using it for quoting.
 
 ## Not yet implemented / required before production feed use
 
 1. A real TLS WebSocket transport, reconnect loop, and heartbeat supervision.
-2. A persistent raw-string order-book mirror that applies snapshots/deltas, maintains ask/bid sort order, and verifies each exchange `cs` field. Until then, checksum utility tests do not prove the live local book matches the exchange.
+2. Wire `DeltaRawOrderBook` into the feed/session layer so the strategy-facing book is updated only after raw checksum verification succeeds.
 3. Live product discovery from `GET /v2/products?contract_types=spot&states=live`, verifying BTC_INR is live and parsing current tick/quantity/minimum constraints.
 4. Runtime validation of the actual spot quantity units and level size semantics.
 5. Integration test against a read-only public market-data session.
