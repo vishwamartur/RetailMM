@@ -23,7 +23,7 @@ int main() {
            "subscription must use configured spot symbol");
 
     const std::string snapshot_json =
-        R"({"type":"ob_updates","action":"snapshot","sy":"BTC_INR","seq":6199,"ts":1671140718980723,"a":[["101.0","4"]],"b":[["100.0","2"]]})";
+        R"({"type":"ob_updates","action":"snapshot","sy":"BTC_INR","seq":6199,"ts":1671140718980723,"cs":3751341667,"a":[["101.0","4"]],"b":[["100.0","2"]]})";
     DeltaBookMessage decoded{};
     std::string error;
     expect(decoder.decode(snapshot_json, 1000, decoded, error),
@@ -40,7 +40,7 @@ int main() {
            "decoded snapshot should load into order book");
 
     const std::string update_json =
-        R"({"type":"ob_updates","action":"update","sy":"BTC_INR","seq":6200,"ts":1671140769059031,"a":[["101.0","0"],["101.5","3"]],"b":[["100.5","1"]]})";
+        R"({"type":"ob_updates","action":"update","sy":"BTC_INR","seq":6200,"ts":1671140769059031,"cs":1433189561,"a":[["101.0","0"],["101.5","3"]],"b":[["100.5","1"]]})";
     expect(decoder.decode(update_json, 1010, decoded, error),
            "valid update JSON should decode");
     expect(decoded.kind == DeltaMessageKind::Update,
