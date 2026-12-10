@@ -39,7 +39,12 @@ bool DeltaRawOrderBook::apply(const DeltaBookMessage& m,std::string& error) {
             apply_side(asks,m.raw_asks,false); apply_side(bids,m.raw_bids,false); seq=m.delta.update_id;
         } else { invalidate(); error="unsupported message kind"; return false; }
         const auto payload=delta_checksum_payload(first_levels(asks),first_levels(bids));
-        if(!delta_checksum_matches(payload,m.checksum)) { invalidate(); error="Delta order-book checksum mismatch"; return false; }
+        if(!delta_checksum_matches(payload,m.checksum)) {
+            error = "Delta order-book checksum mismatch: expected " + std::to_string(m.checksum) +
+                    ", computed " + std::to_string(delta_crc32(payload)) + ", payload=" + payload;
+            invalidate();
+            return false;
+        }
         asks_=std::move(asks); bids_=std::move(bids); last_update_id_=seq; checksum_=m.checksum; valid_=true; return true;
     } catch(const std::exception& e) { invalidate(); error=e.what(); return false; }
 }
