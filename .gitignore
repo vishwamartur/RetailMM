@@ -1,0 +1,35 @@
+# Build output
+/build/
+/out/
+/cmake-build-*/
+/.vs/
+/.cache/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+config/*.local.json
+config/*secret*
+secrets/
+*.pem
+*.key
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
