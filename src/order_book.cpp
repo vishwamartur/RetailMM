@@ -9,7 +9,8 @@ namespace retailmm {
 OrderBook::OrderBook(std::size_t max_depth)
     : max_depth_(max_depth == 0 ? 1 : max_depth) {}
 
-bool OrderBook::apply_levels(BidLevels& side,
+template <typename Levels>
+bool OrderBook::apply_levels(Levels& side,
                              const std::vector<BookLevel>& changes) {
     for (const auto& level : changes) {
         if (!std::isfinite(level.price) || !std::isfinite(level.quantity) ||
@@ -64,7 +65,7 @@ bool OrderBook::load_snapshot(const BookSnapshot& snapshot) {
 }
 
 bool OrderBook::apply_delta(const BookDelta& delta) {
-    if (!valid_ || delta.update_id <= last_update_id_ ||
+    if (!valid_ || delta.update_id != last_update_id_ + 1 ||
         delta.previous_update_id != last_update_id_ ||
         delta.received_timestamp_ms < received_timestamp_ms_) {
         invalidate();
