@@ -28,7 +28,6 @@ bool DeltaRawOrderBook::apply(const DeltaBookMessage& m,std::string& error) {
             if(m.kind==DeltaMessageKind::Error) invalidate();
             error="message does not provide a usable book update"; return false;
         }
-        if(m.checksum==0U) { invalidate(); error="missing or invalid checksum"; return false; }
         auto asks=asks_; auto bids=bids_; auto seq=last_update_id_;
         if(m.kind==DeltaMessageKind::Snapshot) {
             asks.clear(); bids.clear(); apply_side(asks,m.raw_asks,true); apply_side(bids,m.raw_bids,true);
