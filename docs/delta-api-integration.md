@@ -23,10 +23,16 @@ Primary source: [Official Delta Exchange API documentation](https://docs.delta.e
 - The local `OrderBook` now requires a strictly contiguous sequence increment.
 - Receive timestamps are supplied by the caller and should come from a monotonic local clock.
 
+## Checksum utility status
+
+- `delta_crc32` implements standard IEEE CRC32 and is covered by the `123456789` reference vector.
+- `delta_checksum_payload` preserves raw decimal strings and formats the top ten asks, `|`, and top ten bids without converting through floating point.
+- The utility expects the caller to supply the complete sides in exchange price order. It is not yet wired into a persistent raw-string book mirror or compared with each message's `cs` field; therefore checksum verification is not yet active in the feed path.
+
 ## Not yet implemented / required before production feed use
 
 1. A real TLS WebSocket transport, reconnect loop, and heartbeat supervision.
-2. CRC32 checksum generation and verification against the exchange `cs` field. Until this is implemented, sequence checks alone do not prove the local book exactly matches the exchange.
+2. A persistent raw-string order-book mirror that applies snapshots/deltas, maintains ask/bid sort order, and verifies each exchange `cs` field. Until then, checksum utility tests do not prove the live local book matches the exchange.
 3. Live product discovery from `GET /v2/products?contract_types=spot&states=live`, verifying BTC_INR is live and parsing current tick/quantity/minimum constraints.
 4. Runtime validation of the actual spot quantity units and level size semantics.
 5. Integration test against a read-only public market-data session.
