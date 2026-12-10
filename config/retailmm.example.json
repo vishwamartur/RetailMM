@@ -1,0 +1,22 @@
+{
+  "mode": "paper",
+  "exchange": "delta_india",
+  "symbol": "BTC_INR",
+  "starting_capital_inr": 20000,
+  "risk": {
+    "max_inventory_value_inr": 4000,
+    "max_single_order_value_inr": 500,
+    "max_open_orders": 2,
+    "daily_loss_limit_inr": 200,
+    "max_daily_drawdown_pct": 1.0,
+    "market_data_stale_after_ms": 1000
+  },
+  "strategy": {
+    "base_spread_bps": 30,
+    "volatility_buffer_bps": 10,
+    "adverse_selection_buffer_bps": 10,
+    "maker_fee_bps": 0,
+    "quote_refresh_min_interval_ms": 500
+  },
+  "live_trading_enabled": false
+}
