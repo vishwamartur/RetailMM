@@ -33,12 +33,18 @@ std::vector<DeltaRawLevel> parse_raw(const Json& a) {
     return out;
 }
 std::uint32_t parse_cs(const Json& v) {
-    if(!v.is_number_integer()) throw std::runtime_error("checksum must be unsigned 32-bit integer");
-    if(v.is_number_unsigned()) {
-        auto n=v.get<std::uint64_t>(); if(n>UINT32_MAX) throw std::runtime_error("checksum out of range"); return static_cast<std::uint32_t>(n);
+    if (v.is_number_unsigned()) {
+        const auto n = v.get<std::uint64_t>();
+        if (n > UINT32_MAX) throw std::runtime_error("checksum out of range");
+        return static_cast<std::uint32_t>(n);
     }
-    auto n=v.get<std::int64_t>(); if(n<0||static_cast<std::uint64_t>(n)>UINT32_MAX) throw std::runtime_error("checksum out of range");
-    return static_cast<std::uint32_t>(n);
+    if (v.is_number_integer()) {
+        const auto n = v.get<std::int64_t>();
+        if (n < 0 || static_cast<std::uint64_t>(n) > UINT32_MAX)
+            throw std::runtime_error("checksum out of range");
+        return static_cast<std::uint32_t>(n);
+    }
+    throw std::runtime_error("checksum must be unsigned 32-bit integer");
 }
 } // namespace
 DeltaBookDecoder::DeltaBookDecoder(std::string s):expected_symbol_(std::move(s)){}
