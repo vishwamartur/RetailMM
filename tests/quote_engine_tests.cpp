@@ -7,7 +7,7 @@
 namespace {
 void expect(bool condition, const char* message) {
     if (!condition) {
-        std::cerr << "FAILED: " << message << '\\n';
+        std::cerr << "FAILED: " << message << '\n';
         std::exit(1);
     }
 }
@@ -61,6 +61,6 @@ int main() {
     expect(!engine.calculate(crossed, Inventory{}, rejected),
            "crossed book must be rejected");
 
-    std::cout << "All quote engine tests passed.\\n";
+    std::cout << "All quote engine tests passed.\n";
     return 0;
 }
