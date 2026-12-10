@@ -12,6 +12,8 @@ struct MarketSnapshot {
     std::int64_t exchange_timestamp_ms{0};
     std::int64_t received_timestamp_ms{0};
     bool valid{false};
+    double best_bid_size{0.0};
+    double best_ask_size{0.0};
 };
 
 struct Inventory {
