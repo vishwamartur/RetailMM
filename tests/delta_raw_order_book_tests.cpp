@@ -11,7 +11,7 @@ int main() {
  expect(book.is_valid()&&book.last_update_id()==10&&book.checksum_payload()==sp,"snapshot state and raw strings");
  const std::string up="101.00:2.500,101.5:1|100.5:2,99.50:1.25";
  const auto upd=std::string(R"({"type":"ob_updates","action":"update","sy":"BTC_INR","seq":11,"cs":)")+
-  std::to_string(delta_crc32(up))+R"(,"a":[["102.0","0"],["101.5","1"]],"b":[["100.5","2"]]})";
+  std::to_string(delta_crc32(up))+R"(,"a":[["102.0","0"],["101.5","1"]],"b":[["100.0","0"],["100.5","2"]]})";
  expect(decoder.decode(upd,110,m,error),"update decode");
  if (!book.apply(m,error)) { std::cerr << "Update diagnostic: " << error << '\\n'; expect(false,"valid update checksum"); }
  expect(book.last_update_id()==11&&book.checksum_payload()==up,"full sorted book update");
